@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linkey</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #f4f4f4;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Linkey URL Shortener</h2>
+    <input id="url" placeholder="Enter URL">
+    <button onclick="shorten()">Shorten</button>
+    <p id="result"></p>
+</div>
+
+<script>
+async function shorten() {
+    const url = document.getElementById("url").value;
+
+    const res = await fetch("/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+    });
+
+    const data = await res.json();
+    document.getElementById("result").innerHTML = data.shortUrl;
+}
+</script>
+
+</body>
+</html>
